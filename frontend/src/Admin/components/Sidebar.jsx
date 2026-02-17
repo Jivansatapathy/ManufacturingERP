@@ -1,16 +1,16 @@
 import { NavLink } from 'react-router-dom'
-import { 
-  LayoutDashboard, 
-  Factory, 
-  Package, 
-  ShoppingCart, 
-  CheckSquare, 
-  Wrench, 
-  Truck, 
-  Users, 
-  Brain, 
-  DollarSign, 
-  Settings, 
+import {
+  LayoutDashboard,
+  Factory,
+  Package,
+  ShoppingCart,
+  CheckSquare,
+  Wrench,
+  Truck,
+  Users,
+  Brain,
+  DollarSign,
+  Settings,
   HelpCircle,
   ChevronLeft,
   ArrowRight
@@ -34,68 +34,74 @@ function Sidebar() {
       </div>
 
       <nav className="sidebar-nav">
-        <NavLink to="/admin/production" className={({ isActive }) => 
-          `nav-item ${isActive ? 'active' : ''}`
-        }>
+        <NavLink
+          to="/admin"
+          end
+          className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+        >
           <LayoutDashboard size={20} />
           <span>Dashboard</span>
         </NavLink>
 
-        <NavLink to="/admin/production" className={({ isActive }) => 
-          `nav-item ${isActive ? 'active' : ''}`
-        }>
+        <NavLink
+          to="/admin/production"
+          className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+        >
           <Factory size={20} />
           <span>Production</span>
           <span className="badge badge-orange">3</span>
         </NavLink>
 
-        <NavLink to="#" className="nav-item">
+        <NavLink to="/admin/inventory" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <Package size={20} />
           <span>Inventory</span>
         </NavLink>
 
-        <NavLink to="#" className="nav-item">
+        <NavLink to="/admin/procurement" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <ShoppingCart size={20} />
           <span>Procurement</span>
         </NavLink>
 
-        <NavLink to="#" className="nav-item">
+        <NavLink to="/admin/quality" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <CheckSquare size={20} />
           <span>Quality Control</span>
           <span className="badge badge-green">2</span>
         </NavLink>
 
-        <NavLink to="#" className="nav-item">
+        <NavLink to="/admin/maintenance" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <Wrench size={20} />
           <span>Maintenance</span>
         </NavLink>
 
-        <NavLink to="#" className="nav-item">
+        <NavLink to="/admin/logistics" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <Truck size={20} />
           <span>Logistics</span>
         </NavLink>
 
-        <NavLink to="#" className="nav-item">
+        <NavLink to="/admin/workforce" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <Users size={20} />
           <span>Workforce</span>
         </NavLink>
 
-        <NavLink to="#" className="nav-item">
+        <NavLink to="/admin/ai" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <Brain size={20} />
           <span>AI & Automation</span>
         </NavLink>
 
-        <NavLink to="#" className="nav-item">
+        <NavLink to="/admin/finance" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <DollarSign size={20} />
           <span>Finance</span>
         </NavLink>
 
-        <NavLink to="#" className="nav-item">
+        <NavLink
+          to="/admin/settings"
+          className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+        >
           <Settings size={20} />
           <span>Settings</span>
         </NavLink>
 
-        <NavLink to="#" className="nav-item">
+        <NavLink to="/admin/help" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <HelpCircle size={20} />
           <span>Help & Support</span>
         </NavLink>

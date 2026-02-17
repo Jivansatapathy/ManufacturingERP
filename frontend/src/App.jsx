@@ -2,6 +2,7 @@ import React from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import AdminLayout from './Admin/AdminLayout'
 import ProductionPlanning from './Admin/ProductionPlanning'
+import Settings from './Admin/Settings'
 import LoginPage from './Login/LoginPage'
 import AuthService from './services/AuthService'
 
@@ -28,6 +29,7 @@ function App() {
           }
         >
           <Route path="production" element={<ProductionPlanning />} />
+          <Route path="settings" element={<Settings />} />
           <Route index element={<Navigate to="/admin/production" replace />} />
         </Route>
         <Route
