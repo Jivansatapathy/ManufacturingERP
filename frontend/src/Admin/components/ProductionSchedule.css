@@ -1,0 +1,235 @@
+.production-schedule-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.schedule-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1E293B;
+  margin: 0;
+}
+
+.schedule-legend {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-dot.scheduled {
+  background: linear-gradient(135deg, #CBD5E1 0%, #94A3B8 100%);
+  box-shadow: 0 2px 4px rgba(203, 213, 225, 0.3);
+}
+
+.legend-dot.running {
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+.legend-dot.completed {
+  background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+.legend-item span {
+  font-size: 13px;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.schedule-grid-container {
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.schedule-grid {
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-header {
+  display: flex;
+  background: linear-gradient(135deg, #f9fafb 0%, #f1f5f9 100%);
+  border-bottom: 2px solid rgba(226, 232, 240, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-cell {
+  padding: 12px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  text-align: center;
+  border-right: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.lines-header {
+  min-width: 100px;
+  max-width: 100px;
+  position: sticky;
+  left: 0;
+  background: linear-gradient(135deg, #f9fafb 0%, #f1f5f9 100%);
+  z-index: 11;
+}
+
+.time-header {
+  min-width: 60px;
+  flex: 1;
+}
+
+.grid-row {
+  display: flex;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.grid-row:last-child {
+  border-bottom: none;
+}
+
+.row-label {
+  min-width: 100px;
+  max-width: 100px;
+  padding: 16px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1E293B;
+  background-color: #f9fafb;
+  border-right: 2px solid rgba(226, 232, 240, 0.8);
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+}
+
+.row-cells {
+  display: flex;
+  flex: 1;
+}
+
+.grid-cell {
+  min-width: 60px;
+  flex: 1;
+  height: 60px;
+  border-right: 1px solid rgba(226, 232, 240, 0.8);
+  background-color: white;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.grid-cell:hover {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.grid-cell:last-child {
+  border-right: none;
+}
+
+@media (max-width: 1024px) {
+  .production-schedule-card {
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  .schedule-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .schedule-legend {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .production-schedule-card {
+    padding: 12px;
+  }
+
+  .schedule-header h2 {
+    font-size: 18px;
+  }
+
+  .time-header {
+    min-width: 45px;
+    font-size: 10px;
+    padding: 8px 4px;
+  }
+
+  .lines-header {
+    min-width: 80px;
+    max-width: 80px;
+  }
+
+  .row-label {
+    min-width: 80px;
+    max-width: 80px;
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .grid-cell {
+    min-width: 45px;
+    height: 50px;
+  }
+
+  .header-cell {
+    padding: 8px 4px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .production-schedule-card {
+    padding: 8px;
+  }
+
+  .time-header {
+    min-width: 40px;
+    font-size: 9px;
+  }
+
+  .grid-cell {
+    min-width: 40px;
+    height: 45px;
+  }
+}
